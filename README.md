@@ -91,7 +91,7 @@ A blank cell means no report, not that it was ruled out. The Crown and bZ4X deta
 | 2020–2022 Yaris Hybrid, 2021 GR Yaris (outside the US) | Yes | ✅ | | | 🟢 Setup Guide (GR Yaris is WIP) |
 | 2024+ RAV4 Prime | Yes | ❌ Key is in the HSM | ✅ raptor3x: lateral + longitudinal | ✅ yc: lateral | 🟡 Experimental |
 | 2025+ Camry | Yes | ❌ | ✅ kai: lateral + longitudinal ([opendbc #3811](https://github.com/commaai/opendbc/pull/3811)) | ⚠️ A persistent-flash attempt needed a new EPS | 🟡 Experimental |
-| 2025 Corolla Hybrid | Yes | ❌ | ✅ Spanconstant5: openpilot running, with CAN conflicts still being worked around | ⚠️ An early patch gave limited control | 🟡 Experimental |
+| 2025 Corolla Hybrid | Yes | ❌ | ✅ Spanconstant5: lateral + longitudinal, with earlier CAN conflicts mostly worked out | ⚠️ An early patch gave limited control | 🟡 Experimental |
 | 2023+ Sienna (PRC) | Yes | ❌ | | ✅ 3B1B.eth: lateral | 🟡 Experimental |
 | 2025 bZ4X | Yes | ❌ | | ✅ yc: lateral (not published) | 🟡 Experimental |
 | 2022+ Tundra | Yes | ❌ Key is in the HSM | ⚠️ Signs, but latches a C15E3 fault | ✅ LS6Taco: lateral (public tools) | 🟡 Lateral only |
