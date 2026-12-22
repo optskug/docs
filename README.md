@@ -1,30 +1,64 @@
 # openpilot/etc. on Toyota/Lexus/Subaru with TSK/ECU SECURITY KEY/SecOC
 
+# 🤖 Point your AI to this doc and ask if your car is supported
+
+This doc is long, and you don't have to read it all. Paste this into [ChatGPT](https://chat.openai.com/chat), [Claude](https://claude.ai/), [Gemini](https://gemini.google.com) or any AI that can open links, with your car filled in:
+
+```text
+Read https://github.com/optskug/docs, starting with the "Cars" and "Setup Guide" sections.
+My car is a [YEAR MAKE MODEL TRIM, hybrid / plug-in / gas], sold in [COUNTRY]. My VIN starts with [FIRST CHARACTER].
+Is it supported? Which list is it in: green, orange, red or blue?
+If it's green, what do I need to buy and what are the steps?
+If it isn't, what has been tried, what are the risks, and how can I help?
+Quote the parts of the doc you used, and say so if you aren't sure.
+```
+
+You can also [ask DeepWiki](https://deepwiki.com/optskug/docs), which already knows this doc and cites its answers, but can be about a week behind.
+
+> [!WARNING]
+> AI makes mistakes. Check its answer against the [Cars](#cars) list before you buy anything, and ask a person before you flash or patch anything on your car. A bad flash can leave you without power steering.
+
+## New here? Start with this
+
+**What's going on?** [openpilot](https://comma.ai/openpilot) is driver assistance software that runs on a comma device and steers your car by sending it messages. Many newer Toyotas, Lexuses and Subarus only accept messages signed with a secret key that's unique to each car. You'll see this called **TSK**, **ECU Security Key** or **SecOC**; here they all mean the same lock.
+
+**Can my car run it?** If your car is on [comma's supported list](https://comma.ai/vehicles#toyota), follow comma's instructions. Otherwise, find it here:
+
+| Your car | What it means | What to do |
+| --- | --- | --- |
+| [🟢 Green](#-successfully-running-openpilot) | Owners can extract the key and run openpilot. | Follow the [Setup Guide](#setup-guide). |
+| [🟠 Orange](#-tried-but-no-key-extracted-yet) | People have tried, but nobody has extracted a key. A few cars have experimental results. | Read your car's entry. Don't buy a comma expecting it to work. |
+| [🔴 Red](#-not-hacked-and-cant-run-openpilot) | No general way to run openpilot, though a few entries describe one-car experiments. | Wait, or offer to help. |
+| [🔵 Blue](#-vehicles-not-in-commas-supported-vehicles-list) | No security key, but not on comma's list either. | It may only need someone to add it. |
+
+**Green cars right now:**
+
+* 2021–2023 RAV4 Prime/PHEV
+* 2021–2026 Sienna Hybrid (US-made), 2021–2022 Sienna Hybrid (Mainland China-made)
+* 2020–2022 Yaris Hybrid (Europe/Japan)
+* 2021 GR Yaris (Europe/Japan, still a work in progress)
+
+The exact year, powertrain and country matter. A RAV4 Hybrid is not a RAV4 Prime, and a 2024 RAV4 Prime isn't green.
+
+**Still stuck?** Ask in #toyota-security on the [comma Discord](https://discord.comma.ai). Include your year, model, trim, country, the first character of your VIN and the build date from the driver's door jamb. If an AI gave you an answer you aren't sure about, share that too.
+
+---
+
+## About this doc
+
 ![](https://user-images.githubusercontent.com/5363/91650158-ed5f5880-ea30-11ea-9b07-6e3dca7f8f83.gif)[^1]
 
 [*Toyota's Sword in Rock situation*](https://store.steampowered.com/app/1865370/The_one_who_pulls_out_the_sword_will_be_crowned_king/) (that has been pulled out [quite a bit by Willem and Greg](https://icanhack.nl/blog/secoc-key-extraction/)!)
 
-The [comma.ai Discord](https://discord.comma.ai) isn't really a good place to store _answers_ or guidance to questions about the situation with Toyota's TSK/ECU Security Key/SecOC and openpilot.
-Discord's search is terrible, and the content inside of it isn't accessible to search engines.
-This is an attempt to document some of the discussion and information about the situation with Toyota's TSK/ECU Security Key/SecOC and openpilot in a more accessible way.
-
-> [!TIP]
-> This document is a bit long, you may want to put the URL of this document into your 🤖 AI assistant of choice to ask it questions about the contents of this document. [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/optskug/docs) is a good choice for querying with citations and references. Note that DeepWiki may lag behind the latest copy of the document by a week.
->
-> https://deepwiki.com/optskug/docs
->
-> [![](./img/ai-deepwiki-anim.gif)](https://deepwiki.com/optskug/docs)
->
-> You are encouraged to share DeepWiki conversations links in Discord if you aren't sure it is interpreting this document correctly or if you have follow up questions that it can't handle.
->
-> Of course, other AI assistants such as [ChatGPT](https://chat.openai.com/chat), [Claude](https://claude.ai/), or [Gemini](https://gemini.google.com) can also be used once you pass them the URL of this repository: https://github.com/optskug/docs
->
+Discord's search is terrible, and search engines can't see inside it. This doc collects what the [comma.ai Discord](https://discord.comma.ai) has worked out about Toyota's TSK/ECU Security Key/SecOC and openpilot, so people and AI assistants can find it.
 
 ---
 
 ## Table of Contents
 
 * [openpilot/etc. on Toyota/Lexus/Subaru with TSK/ECU SECURITY KEY/SecOC](#openpilotetc-on-toyotalexussubaru-with-tskecu-security-keysecoc)
+   * [New here? Start with this](#new-here-start-with-this)
+   * [About this doc](#about-this-doc)
    * [Background](#background)
    * [Cars](#cars)
       * [🟢 Successfully running openpilot](#-successfully-running-openpilot)
