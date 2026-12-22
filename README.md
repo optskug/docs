@@ -1,3 +1,10 @@
+# POINT THIS DOC TO YOUR AI AND <br> ASK IT IF YOUR CAR IS SUPPORTED
+
+> [!TIP]
+> * https://github.com/optskug/docs Is US 2026 RAV4 Prime supported?
+> * https://github.com/optskug/docs What can I do to help?
+> * Copy/paste 👆
+
 # openpilot/etc. on Toyota/Lexus/Subaru with TSK/ECU SECURITY KEY/SecOC
 
 ![](https://user-images.githubusercontent.com/5363/91650158-ed5f5880-ea30-11ea-9b07-6e3dca7f8f83.gif)[^1]
