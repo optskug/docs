@@ -27,6 +27,7 @@ This is an attempt to document some of the discussion and information about the 
 * [openpilot/etc. on Toyota/Lexus/Subaru with TSK/ECU SECURITY KEY/SecOC](#openpilotetc-on-toyotalexussubaru-with-tskecu-security-keysecoc)
    * [Background](#background)
    * [Cars](#cars)
+      * [Status at a glance](#status-at-a-glance)
       * [🟢 Successfully running openpilot](#-successfully-running-openpilot)
       * [🟠 Tried but no key extracted yet](#-tried-but-no-key-extracted-yet)
       * [🔴 Not hacked and can't run openpilot](#-not-hacked-and-cant-run-openpilot)
@@ -70,6 +71,41 @@ The following is not comprehensive.
 ---
 
 ## Cars
+
+### Status at a glance
+
+[Calvin's rule of thumb: being able to run code on the EPS matters most](https://discord.com/channels/469524606043160576/905950538816978974/1582964688088473742), and [once the code runs, "it's open season"](https://discord.com/channels/469524606043160576/905950538816978974/1582964744476827702). From there, a car can run openpilot in one of three ways. [Try them in order of risk](https://discord.com/channels/469524606043160576/905950538816978974/1584635478370558043): key extraction first, then a RAM signer, and firmware flashing only as a last resort.
+
+| Method | How it works | Permanent change? | Risk | Who can use it today |
+| --- | --- | --- | --- | --- |
+| **Key extraction** | TSK Manager dumps the EPS memory and reads the car's SecOC key, so openpilot signs its own messages. | No | Lowest. [Unplugging the comma mid-run just leaves a dash light until you restart the car.](https://discord.com/channels/469524606043160576/905950538816978974/1584628397420847137) | Anyone with a 🟢 car, using the [Setup Guide](#setup-guide). Watch the 12V battery warning there. [It only works when the key sits in readable memory or DataFlash.](https://discord.com/channels/469524606043160576/905950538816978974/1584823749822128280) |
+| **RAM signer** | A small program is loaded into EPS RAM with a boot race at each start, and the EPS signs openpilot's messages for it. | No. It's gone at power-off. | Medium. A mistimed install can leave the EPS in programming mode, with no power steering until a restart, and dual-CPU racks can latch faults. | Developers. Each EPS calibration needs its own port, and some cars need harness changes. |
+| **EPS firmware patch** | The EPS is reflashed so it stops checking SecOC on steering messages. | Yes | Highest. A bad flash can brick the EPS, and recovery may mean replacing the rack. | Developers. Patches are firmware-specific, and some aren't published. |
+
+A blank cell means no report, not that it was ruled out. The Crown and bZ4X details are in the 🔴 list below, since each has only one tester.
+
+| Car | Code execution | Key extracted | RAM signer | Firmware patch | openpilot today |
+| --- | --- | --- | --- | --- | --- |
+| 2021–2023 RAV4 Prime | Yes | ✅ | | | 🟢 Setup Guide |
+| 2021–2026 Sienna Hybrid (US), 2021–2022 (PRC) | Yes | ✅ | | | 🟢 Setup Guide |
+| 2020–2022 Yaris Hybrid, 2021 GR Yaris (outside the US) | Yes | ✅ | | | 🟢 Setup Guide (GR Yaris is WIP) |
+| 2024+ RAV4 Prime | Yes | ❌ Key is in the HSM | ✅ raptor3x: lateral + longitudinal | ✅ yc: lateral | 🟡 Experimental |
+| 2025+ Camry | Yes | ❌ | ✅ kai: lateral + longitudinal ([opendbc #3811](https://github.com/commaai/opendbc/pull/3811)) | ⚠️ A persistent-flash attempt needed a new EPS | 🟡 Experimental |
+| 2025 Corolla Hybrid | Yes | ❌ | ✅ Spanconstant5: openpilot running, with CAN conflicts still being worked around | ⚠️ An early patch gave limited control | 🟡 Experimental |
+| 2023+ Sienna (PRC) | Yes | ❌ | | ✅ 3B1B.eth: lateral | 🟡 Experimental |
+| 2025 bZ4X | Yes | ❌ | | ✅ yc: lateral (not published) | 🟡 Experimental |
+| 2022+ Tundra | Yes | ❌ Key is in the HSM | ⚠️ Signs, but latches a C15E3 fault | ✅ LS6Taco: lateral (public tools) | 🟡 Lateral only |
+| 2023+ Crown | Yes | ❌ | ⚠️ Self-test passes, no engaged drive yet | | 🟠 In progress |
+| 2023 Corolla Cross Hybrid, 2024 Highlander, 2021+ Venza | Yes | ❌ Not in readable memory | | | 🟠 Needs a developer |
+| 2023 US-made Corolla (ICE) | Yes | ❌ | | ⚠️ Result retracted | 🟠 Needs a developer |
+| Other cars in [🔴](#-not-hacked-and-cant-run-openpilot) | Mostly untested. [Code did run on a 2023 Lexus RX](https://discord.com/channels/469524606043160576/905950538816978974/1367923937723289742) | ❌ | | | 🔴 Nothing running |
+
+* 🟢 **Works today:** extract the key with the [Setup Guide](#setup-guide).
+* 🟡 **Running without a key on at least one car:** experimental and developer-only, with the risks above. One working car doesn't mean yours will work.
+* 🟠 **Code runs, but nothing works yet:** a good candidate if you're willing to help develop.
+* 🔴 **Nothing running:** code execution is mostly untested on these cars. If you own one, ask in #toyota-security before trying anything.
+
+The lists below have the details and sources for each car.
 
 ### 🟢 Successfully running openpilot
 
