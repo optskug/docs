@@ -1,5 +1,21 @@
 # openpilot/etc. on Toyota/Lexus/Subaru with TSK/ECU SECURITY KEY/SecOC
 
+> [!TIP]
+> **This doc is long. Ask your 🤖 AI if your car is supported, or about any other issues or questions:**
+>
+> * [ChatGPT](https://chatgpt.com/?q=Read%20https%3A%2F%2Fgithub.com%2Foptskug%2Fdocs%20and%20ask%20me%20for%20my%20car%27s%20year%2C%20model%2C%20trim%2C%20and%20country.%20Then%20tell%20me%20if%20it%27s%20supported%2C%20and%20help%20with%20any%20other%20issues%20or%20questions%20I%20have.)
+> * [Claude](https://claude.ai/new?q=Read%20https%3A%2F%2Fgithub.com%2Foptskug%2Fdocs%20and%20ask%20me%20for%20my%20car%27s%20year%2C%20model%2C%20trim%2C%20and%20country.%20Then%20tell%20me%20if%20it%27s%20supported%2C%20and%20help%20with%20any%20other%20issues%20or%20questions%20I%20have.)
+>
+> Using another AI? Copy and paste this:
+>
+> ```text
+> Read https://github.com/optskug/docs and ask me for my car's year, model, trim, and country. Then tell me if it's supported, and help with any other issues or questions I have.
+> ```
+>
+> * Use the strongest AI model you have. Weaker ones can miss details.
+> * AI makes mistakes. Check the [Cars](#cars) list yourself before you buy or flash anything.
+> * Still unsure? Share your AI chat link in #toyota-security on the [comma Discord](https://discord.comma.ai).
+
 ![](https://user-images.githubusercontent.com/5363/91650158-ed5f5880-ea30-11ea-9b07-6e3dca7f8f83.gif)[^1]
 
 [*Toyota's Sword in Rock situation*](https://store.steampowered.com/app/1865370/The_one_who_pulls_out_the_sword_will_be_crowned_king/) (that has been pulled out [quite a bit by Willem and Greg](https://icanhack.nl/blog/secoc-key-extraction/)!)
@@ -7,18 +23,6 @@
 The [comma.ai Discord](https://discord.comma.ai) isn't really a good place to store _answers_ or guidance to questions about the situation with Toyota's TSK/ECU Security Key/SecOC and openpilot.
 Discord's search is terrible, and the content inside of it isn't accessible to search engines.
 This is an attempt to document some of the discussion and information about the situation with Toyota's TSK/ECU Security Key/SecOC and openpilot in a more accessible way.
-
-> [!TIP]
-> This document is a bit long, you may want to put the URL of this document into your 🤖 AI assistant of choice to ask it questions about the contents of this document. [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/optskug/docs) is a good choice for querying with citations and references. Note that DeepWiki may lag behind the latest copy of the document by a week.
->
-> https://deepwiki.com/optskug/docs
->
-> [![](./img/ai-deepwiki-anim.gif)](https://deepwiki.com/optskug/docs)
->
-> You are encouraged to share DeepWiki conversations links in Discord if you aren't sure it is interpreting this document correctly or if you have follow up questions that it can't handle.
->
-> Of course, other AI assistants such as [ChatGPT](https://chat.openai.com/chat), [Claude](https://claude.ai/), or [Gemini](https://gemini.google.com) can also be used once you pass them the URL of this repository: https://github.com/optskug/docs
->
 
 ---
 
