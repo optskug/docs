@@ -21,7 +21,7 @@
 [*Toyota's Sword in Rock situation*](https://store.steampowered.com/app/1865370/The_one_who_pulls_out_the_sword_will_be_crowned_king/) (that has been pulled out [quite a bit by Willem and Greg](https://icanhack.nl/blog/secoc-key-extraction/)!)
 
 The [comma.ai Discord](https://discord.comma.ai) isn't really a good place to store _answers_ or guidance to questions about the situation with Toyota's TSK/ECU Security Key/SecOC and openpilot.
-Discord's search is terrible, and the content inside of it isn't accessible to search engines.
+Discord's search is terrible, and the content inside of it iffily accessible to search engines.
 This is an attempt to document some of the discussion and information about the situation with Toyota's TSK/ECU Security Key/SecOC and openpilot in a more accessible way.
 
 ---
